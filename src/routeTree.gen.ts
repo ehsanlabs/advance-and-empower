@@ -11,12 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FreelancingRouteImport } from './routes/freelancing'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as InstructorsRouteImport } from './routes/instructors'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SuccessStoriesRouteImport } from './routes/success-stories'
+import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
@@ -32,9 +36,24 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FreelancingRoute = FreelancingRouteImport.update({
@@ -62,6 +81,11 @@ const SuccessStoriesRoute = SuccessStoriesRouteImport.update({
   path: '/success-stories',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyRoute = VerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -86,12 +110,16 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/freelancing': typeof FreelancingRoute
   '/gallery': typeof GalleryRoute
   '/instructors': typeof InstructorsRoute
   '/resources': typeof ResourcesRoute
   '/success-stories': typeof SuccessStoriesRoute
+  '/verify': typeof VerifyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -100,12 +128,16 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/freelancing': typeof FreelancingRoute
   '/gallery': typeof GalleryRoute
   '/instructors': typeof InstructorsRoute
   '/resources': typeof ResourcesRoute
   '/success-stories': typeof SuccessStoriesRoute
+  '/verify': typeof VerifyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -115,12 +147,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
   '/freelancing': typeof FreelancingRoute
   '/gallery': typeof GalleryRoute
   '/instructors': typeof InstructorsRoute
   '/resources': typeof ResourcesRoute
   '/success-stories': typeof SuccessStoriesRoute
+  '/verify': typeof VerifyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/courses/$slug': typeof CoursesSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -131,12 +167,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/careers'
+    | '/contact'
+    | '/dashboard'
     | '/freelancing'
     | '/gallery'
     | '/instructors'
     | '/resources'
     | '/success-stories'
+    | '/verify'
     | '/blog/$slug'
     | '/courses/$slug'
     | '/blog/'
@@ -145,12 +185,16 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/careers'
+    | '/contact'
+    | '/dashboard'
     | '/freelancing'
     | '/gallery'
     | '/instructors'
     | '/resources'
     | '/success-stories'
+    | '/verify'
     | '/blog/$slug'
     | '/courses/$slug'
     | '/blog'
@@ -159,12 +203,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/auth'
     | '/careers'
+    | '/contact'
+    | '/dashboard'
     | '/freelancing'
     | '/gallery'
     | '/instructors'
     | '/resources'
     | '/success-stories'
+    | '/verify'
     | '/blog/$slug'
     | '/courses/$slug'
     | '/blog/'
@@ -174,12 +222,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
   FreelancingRoute: typeof FreelancingRoute
   GalleryRoute: typeof GalleryRoute
   InstructorsRoute: typeof InstructorsRoute
   ResourcesRoute: typeof ResourcesRoute
   SuccessStoriesRoute: typeof SuccessStoriesRoute
+  VerifyRoute: typeof VerifyRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CoursesSlugRoute: typeof CoursesSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -202,11 +254,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/careers': {
       id: '/careers'
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/freelancing': {
@@ -244,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuccessStoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify': {
+      id: '/verify'
+      path: '/verify'
+      fullPath: '/verify'
+      preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -278,12 +358,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
   FreelancingRoute: FreelancingRoute,
   GalleryRoute: GalleryRoute,
   InstructorsRoute: InstructorsRoute,
   ResourcesRoute: ResourcesRoute,
   SuccessStoriesRoute: SuccessStoriesRoute,
+  VerifyRoute: VerifyRoute,
   BlogSlugRoute: BlogSlugRoute,
   CoursesSlugRoute: CoursesSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
