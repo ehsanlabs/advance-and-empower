@@ -1,7 +1,5 @@
-import logo from "@/assets/tamkeen-logo.png";
-
 export function Logo({ className = "h-10 w-auto" }: { className?: string }) {
-  return <img src={logo} alt="Tamkeen" className={className} width={160} height={160} />;
+  return <img src="/favicon.png" alt="Tamkeen" className={className} width={64} height={64} />;
 }
 
 export function LogoLockup({ compact = false }: { compact?: boolean }) {
