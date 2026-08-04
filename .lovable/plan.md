@@ -1,41 +1,59 @@
-# Tamkeen — Advance Bootcampus & Freelance Training Project
+# Tamkeen — Production-Ready Government Training Portal
 
-A modern, responsive government-backed training portal with real user accounts.
+Full portal, not a landing page: public site + student, trainer, and admin panels. Built to look premium and consistent throughout — shadcn/Radix components, Stripe/Vercel-dashboard-grade spacing, typography, icons, motion, and accessibility.
 
-## Brand
+Only original, copyright-safe illustrations, icons, and generated placeholder imagery. No E-Rozgaar layout, graphics, or assets — professionalism as inspiration only.
 
-- Green `#1E8E3E` primary, Blue `#0B4EA2` secondary, white background, soft green/blue gradient accents.
-- Uploaded Tamkeen logo used exactly as provided — header, footer, auth pages, favicon. No redesign.
-- PITB logo: temporary neutral placeholder slot in header + footer with the line "A Project of Punjab Information Technology Board (PITB)", swapped the moment you upload the file.
-- Rounded cards, soft shadows, generous whitespace, modern sans typography.
+## Brand & system
 
-## Pages
+- Green `#1E8E3E` primary, Blue `#0B4EA2` secondary, white base, soft green/blue gradient accents — all as semantic tokens.
+- **Dark mode** with full token parity and a header toggle.
+- Uploaded Tamkeen logo used exactly as provided (header, footer, auth, dashboards, favicon). PITB placeholder slot + "A Project of Punjab Information Technology Board (PITB)", swapped when you upload the file.
+- **Multi-language: English + Urdu**, with RTL layout flip for Urdu and a language switcher.
+- Motion layer: Framer Motion page transitions, scroll reveals, parallax hero, animated counters, hover lifts.
+- **Loading skeletons everywhere** instead of spinners.
+- **Professional forms**: floating labels, zod validation, inline errors, success/error toasts.
 
-1. **Home** — sticky nav with active highlighting; hero ("Empowering Youth with Skills for Tomorrow" + Explore Courses / Start Freelancing) with a generated illustration of students learning; 4 feature cards; about teaser; popular courses; freelancing steps; animated statistics counters; testimonial slider; success stories preview; CTA band; footer.
-2. **About Us** — mission, vision, objectives, student benefits, industry collaboration, government support.
-3. **Courses** — all 10 courses as cards with image, duration, level, instructor, description, Enroll button; category filter; course detail dialog.
-4. **Freelancing** — 5-step journey (Create Profile, Learn Skills, Build Portfolio, Submit Proposals, Earn Online) with illustrations.
-5. **Resources** — PDFs, video tutorials, templates, assignments (download cards).
-6. **Success Stories** — student cards with photo, name, course, story, monthly earnings.
-7. **FAQs** — accordion.
-8. **Contact** — validated contact form, email/phone/address, embedded map, social links.
-9. **Auth** — Login, Register, Forgot Password, Reset Password. Card-based layouts with the logo.
+## Public site
 
-Content is realistic placeholder copy you can edit later; course/student imagery is generated.
+- **Home** — premium hero with modern 3D-style illustration, glassmorphism floating cards, animated gradient background, live statistics; feature cards; course highlights; freelancing steps; counters; testimonial slider; success stories; newsletter CTA.
+- **About, Freelancing, Resources, Success Stories, FAQs, Contact** (form + map + socials).
+- **Courses** — search bar, category + level filters, sorting, **pagination**; rich course cards; course detail page with curriculum, instructor, reviews, enroll.
+- **Instructors** — directory + individual instructor profile pages (bio, expertise, courses taught).
+- **Careers** — jobs, internships, hiring companies, apply form.
+- **Blog / News** — latest news, government announcements, tech articles; listing with search + pagination, article pages.
+- **Gallery** — events, bootcamps, seminars, workshops with lightbox.
+- **Downloads** — prospectus, guidelines, policies, PDFs.
+- **Modern 4-column footer** — quick links, courses, contact, newsletter signup + social icons.
 
-## Accounts (Lovable Cloud)
+## Student dashboard
 
-- Enable Lovable Cloud for email/password signup, login, logout, password reset.
-- `profiles` table (full name, phone, city, avatar) auto-created on signup via trigger, protected so each user only sees their own row.
-- Separate `user_roles` table (student/admin) — never roles on the profile.
-- `enrollments` table so "Enroll" on a course records a real enrollment for the signed-in user.
-- A protected **Dashboard** at `/dashboard`: profile summary and enrolled courses. Header shows account menu + sign out when signed in, Login/Register when not.
-- Enroll buttons prompt sign-in when logged out.
+My Courses, per-course **progress tracking**, **Certificates** (generate on completion, download PDF, public verification page by certificate code), Resources, Notifications, Profile settings.
 
-## Animations & quality
+## Trainer panel
 
-Smooth scrolling, scroll-reveal fade-ins, hover lifts, animated counters, button transitions, loading states. Responsive across mobile/tablet/desktop, accessible labels and focus states, per-page SEO titles/descriptions/OG tags, semantic HTML.
+Trainer login, assigned courses, upload materials, create/review assignments, view enrolled students.
+
+## Admin panel
+
+Admin dashboard with **analytics charts** (student growth, popular courses, enrollments, revenue, monthly visitors) plus CRUD for: Courses, Students, Enrollments, Resources, Testimonials, Success Stories, Instructors, Blog posts, Careers, Gallery, Announcements, and Contact messages inbox.
+
+## Notifications
+
+Announcements, course updates, assignment updates — bell menu with unread counts, generated by admin/trainer actions.
+
+## Backend (Lovable Cloud)
+
+Email/password auth with signup, login, reset. Tables with row-level security throughout: `profiles`, `user_roles` (student/trainer/admin, separate table with a security-definer role check), `courses`, `lessons`, `enrollments`, `lesson_progress`, `certificates`, `instructors`, `resources`, `testimonials`, `success_stories`, `blog_posts`, `jobs`, `job_applications`, `gallery_items`, `announcements`, `notifications`, `assignments`, `assignment_submissions`, `contact_messages`, `newsletter_subscribers`. Public content readable by anyone; personal data owner-only; admin/trainer writes gated by role. Seeded with realistic demo content.
+
+## Build order
+
+1. Design system, dark mode, i18n scaffold, header/footer, home + public pages
+2. Cloud, auth, schema + seed data, courses with search/filter/pagination, instructor profiles
+3. Student dashboard, progress, notifications, certificates
+4. Admin panel + analytics; trainer panel
+5. Blog, careers, gallery, downloads; polish pass on animation, skeletons, accessibility, SEO
 
 ## Technical notes
 
-TanStack Start + React + Tailwind v4. Brand colors added as semantic tokens in `src/styles.css`; no hardcoded color utilities. Reusable components: Header, Footer, SectionHeading, CourseCard, FeatureCard, StatCounter, TestimonialSlider, StoryCard. Auth via Lovable Cloud with RLS-protected tables and `has_role` security-definer function. Favicon generated from the uploaded logo.
+TanStack Start + React + Tailwind v4 + shadcn/Radix. Charts via Recharts. Certificate PDFs generated client-side and verified through a public route by code. Roles never stored on profiles. Per-page SEO metadata, semantic HTML, keyboard/focus/contrast checks (WCAG AA).
