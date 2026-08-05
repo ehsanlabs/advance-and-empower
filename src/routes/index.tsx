@@ -114,7 +114,7 @@ function Index() {
           </div>
 
           <div className="relative">
-            <div className="animate-float relative overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+            <div className="animate-float overflow-hidden rounded-3xl border border-border bg-card shadow-card">
               <img
                 src={heroImage}
                 alt="Students learning digital skills at a Tamkeen training campus"
@@ -122,11 +122,6 @@ function Index() {
                 height={768}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 flex items-end justify-start bg-gradient-to-t from-black/55 via-black/10 to-transparent p-8 sm:p-10">
-                <span className="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-lg sm:text-5xl">
-                  Tamkeen
-                </span>
-              </div>
             </div>
             <div className="glass-card absolute -bottom-6 start-4 hidden rounded-2xl px-5 py-4 shadow-card sm:block">
               <div className="text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
