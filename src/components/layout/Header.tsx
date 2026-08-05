@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Languages, Menu, Moon, Sun } from "lucide-react";
-import { LogoLockup } from "@/components/brand/Logo";
+import { LogoLockup, PitbLogo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -53,9 +53,13 @@ export function Header() {
         scrolled ? "glass-card shadow-soft" : "bg-background",
       )}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="shrink-0">
+      <div className="mx-auto flex h-20 max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-3">
           <LogoLockup />
+          <span className="mx-1 hidden h-10 w-px bg-border sm:block" />
+          <span className="hidden shrink-0 items-center sm:flex" title="A Punjab Information Technology Board initiative">
+            <PitbLogo className="h-12 w-auto" />
+          </span>
         </Link>
 
         <nav className="mx-auto hidden items-center gap-1 lg:flex">
