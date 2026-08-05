@@ -56,9 +56,9 @@ export function Header() {
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-3">
           <LogoLockup />
-          <span className="hidden h-9 w-px bg-border sm:block" />
-          <span className="hidden shrink-0 flex-col leading-none sm:flex">
-            <PitbLogo />
+          <span className="mx-1 hidden h-10 w-px bg-border sm:block" />
+          <span className="hidden shrink-0 items-center sm:flex" title="A Punjab Information Technology Board initiative">
+            <PitbLogo className="h-12 w-auto" />
           </span>
         </Link>
 
