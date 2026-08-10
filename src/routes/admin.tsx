@@ -95,7 +95,7 @@ function useAdminData(enabled: boolean) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("enrollments")
-        .select("id, user_id, status, progress, enrolled_at, courses(title), profiles:user_id(full_name, email)")
+        .select("id, user_id, status, progress, enrolled_at, courses(title)")
         .order("enrolled_at", { ascending: false })
         .limit(200);
       if (error) throw error;
@@ -194,7 +194,8 @@ function AdminPage() {
 
   const togglePublish = useMutation({
     mutationFn: async ({ id, field, value }: { id: string; field: "is_published" | "is_featured"; value: boolean }) => {
-      const { error } = await supabase.from("courses").update({ [field]: value }).eq("id", id);
+      const patch = field === "is_published" ? { is_published: value } : { is_featured: value };
+      const { error } = await supabase.from("courses").update(patch).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -223,6 +224,12 @@ function AdminPage() {
     }
     return map;
   }, [data.roles.data]);
+
+  const profileById = useMemo(() => {
+    const map = new Map<string, { full_name: string; email: string | null }>();
+    for (const p of data.profiles.data ?? []) map.set(p.id, { full_name: p.full_name, email: p.email });
+    return map;
+  }, [data.profiles.data]);
 
   const filteredProfiles = useMemo(() => {
     const q = userSearch.trim().toLowerCase();
@@ -433,7 +440,9 @@ function AdminPage() {
                   {enrollments.map((e) => (
                     <TableRow key={e.id}>
                       <TableCell className="font-medium text-foreground">
-                        {e.profiles?.full_name || e.profiles?.email || e.user_id.slice(0, 8)}
+                        {profileById.get(e.user_id)?.full_name ||
+                          profileById.get(e.user_id)?.email ||
+                          e.user_id.slice(0, 8)}
                       </TableCell>
                       <TableCell className="text-muted-foreground">{e.courses?.title ?? "—"}</TableCell>
                       <TableCell>
