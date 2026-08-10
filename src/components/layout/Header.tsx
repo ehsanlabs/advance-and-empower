@@ -35,7 +35,7 @@ const moreNav = [
 export function Header() {
   const { t, lang, setLang } = useI18n();
   const { theme, toggle } = useTheme();
-  const { session } = useAuth();
+  const { session, isAdmin } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -108,9 +108,16 @@ export function Header() {
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
           {session ? (
-            <Button asChild className="hidden sm:inline-flex">
-              <Link to="/dashboard">{t("cta.dashboard")}</Link>
-            </Button>
+            <>
+              {isAdmin ? (
+                <Button asChild variant="outline" className="hidden sm:inline-flex">
+                  <Link to="/admin">Admin</Link>
+                </Button>
+              ) : null}
+              <Button asChild className="hidden sm:inline-flex">
+                <Link to="/dashboard">{t("cta.dashboard")}</Link>
+              </Button>
+            </>
           ) : (
             <>
               <Button asChild variant="ghost" className="hidden sm:inline-flex">
