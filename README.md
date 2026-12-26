@@ -1,7 +1,5 @@
 # Tamkeem Skills Hub
 
-Prompt for Lovable AI
-
 Create a modern, responsive, and professional educational training website named "Tamkeem – Advance Bootcampus & Freelance Training Project".
 
 The website should have a clean, premium, government-supported appearance inspired by the E-Rozgaar website, but it must be an original design, not a copy. The UI should feel modern, minimal, trustworthy, and user-friendly.
